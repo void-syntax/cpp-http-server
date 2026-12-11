@@ -1,45 +1,40 @@
-# Multi-Threaded HTTP/1.1 Server in C++17
+# Multi-Threaded HTTP Server in C++17
 
+![C++17](https://img.shields.io/badge/C%2B%2B-17-blue)
 ![Status](https://img.shields.io/badge/status-work%20in%20progress-yellow)
-![C++](https://img.shields.io/badge/C%2B%2B-17-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-> **Note:** This project is not finished yet and is currently under active development. Features, structure, and build instructions may change as work continues.
+A work in progress exploring how to build a small HTTP server in C++17 with POSIX sockets and a worker thread pool.
 
-A lightweight, zero-dependency HTTP/1.1 static web server built from scratch in C++17 using POSIX sockets and a custom producer-consumer thread pool.
+## Project status
 
-## Features
+The repository is an early scaffold and does not yet build into a runnable server. It currently contains configuration defaults in `src/main.cpp`, a thread-pool data structure in `src/thread_pool.hpp`, and an empty `src/http.hpp`. Socket handling, HTTP parsing and responses, file serving, and thread-pool behavior have not been implemented. There is no build script yet.
 
-- **Thread Pool Concurrency:** Pre-spawned worker threads synchronized via `std::mutex` and `std::condition_variable` (zero busy-waiting).
-- **Static File Routing & MIME Types:** Serves `.html`, `.css`, `.js`, `.json`, and binary assets (`.png`, `.jpg`) with proper `Content-Type` and `Content-Length` headers.
-- **Path Traversal Protection:** Sanitizes requested URIs using `std::filesystem::weakly_canonical` to block `../` directory escape attempts (`403 Forbidden`).
-- **Thread-Safe Access Logging:** Mutex-synchronized console logging with client IP, HTTP method, URI, status code, and response latency.
-- **Graceful Shutdown:** Cleanly handles `SIGINT` (`Ctrl+C`), closing listening sockets and joining all worker threads via RAII.
-
-## Architecture
+## Repository layout
 
 ```text
-Main Acceptor Thread (socket -> bind -> listen -> accept)
-         |
-         v (client_fd)
-+---------------------------+
-|    Thread-Safe Queue      |  <-- std::mutex + std::condition_variable
-+----+--------+--------+----+
-     v       v       v
-  Worker1 Worker2 WorkerN  --> Parse HTTP -> Sanitize Path -> Send Response -> Log
+src/
+  main.cpp          Server configuration scaffold
+  http.hpp          HTTP implementation (not started)
+  thread_pool.hpp   Thread-pool data structure scaffold
+www/
+  index.html        Example page
+  404.html          Example not-found page
+instructions/       Project materials
 ```
 
-## Build & Run
+## Planned direction
 
-### Compile
-```bash
-make
-```
+- Accept HTTP connections over POSIX sockets.
+- Dispatch connections to a bounded pool of worker threads.
+- Parse requests and serve static files from a configurable document root.
+- Add request logging and orderly shutdown.
 
-### Usage
-```bash
-./http_server -p 8080 -t 4 -d ./www
-```
+These are goals, not currently available features.
+
+## Building and running
+
+Build and run instructions will be added when the server implementation and build configuration are in place.
 
 ## License
 
