@@ -1,5 +1,11 @@
 # Multi-Threaded HTTP/1.1 Server in C++17
 
+![Status](https://img.shields.io/badge/status-work%20in%20progress-yellow)
+![C++](https://img.shields.io/badge/C%2B%2B-17-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+> **Note:** This project is not finished yet and is currently under active development. Features, structure, and build instructions may change as work continues.
+
 A lightweight, zero-dependency HTTP/1.1 static web server built from scratch in C++17 using POSIX sockets and a custom producer-consumer thread pool.
 
 ## Features
